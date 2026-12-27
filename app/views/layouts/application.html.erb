@@ -22,11 +22,26 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+    
   </head>
 
   <body>
+    <nav>
+      <% if user_signed_in? %>
+        <span>Signed in as <strong><%= current_user.name %></strong></span>
+        <%= button_to "Sign out",
+                      destroy_user_session_path,
+                      method: :delete,
+                      form: { data: { turbo: false } } %>
+      <% else %>
+        <%= link_to "Sign in", new_user_session_path %> |
+        <%= link_to "Sign up", new_user_registration_path %>
+      <% end %>
+    </nav>
+
+    <p class="notice"><%= notice %></p>
+    <p class="alert"><%= alert %></p>
+
     <%= yield %>
   </body>
 </html>
