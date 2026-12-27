@@ -1,0 +1,16 @@
+<h1>Secret Posts</h1>
+
+<% if user_signed_in? %>
+  <%= link_to "New Post", new_post_path %>
+<% end %>
+
+<ul>
+  <% @posts.each do |post| %>
+    <li>
+      <%= post.body %>
+      <% if user_signed_in? %>
+        <em>— <%= post.user.name %></em>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
